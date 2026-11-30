@@ -9,9 +9,11 @@ exports.getInitialActivity = getInitialActivity;
 exports.getInitialKitchenMemory = getInitialKitchenMemory;
 exports.getInitialBehaviorEvents = getInitialBehaviorEvents;
 exports.getInitialRescuePlan = getInitialRescuePlan;
+// Deterministic base date ensures Next.js SSR / static prerender is completely stable
+const BASE_TIMESTAMP = 1795953600000; // 2026-11-29T12:00:00.000Z
+const BASE_ISO_STRING = "2026-11-29T12:00:00.000Z";
 function isoDateOffset(daysFromToday) {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
+    const d = new Date(BASE_TIMESTAMP);
     d.setDate(d.getDate() + daysFromToday);
     return d.toISOString().slice(0, 10);
 }
@@ -37,7 +39,7 @@ function resolveFoodImage(name) {
 }
 function getInitialInventory() {
     const today = isoDateOffset(0);
-    const now = new Date().toISOString();
+    const now = BASE_ISO_STRING;
     return [
         {
             id: "sample-spinach",
@@ -397,7 +399,7 @@ function getInitialShoppingList() {
     ];
 }
 function getInitialActivity() {
-    const now = Date.now();
+    const now = BASE_TIMESTAMP;
     return [
         {
             id: "act-1",
@@ -432,6 +434,9 @@ exports.DEFAULT_SETTINGS = {
     voiceAutoListen: false,
     ttsEnabled: true,
     preferredUnits: "Metric",
+    language: "English",
+    kiranaPhoneNumber: "919876543210",
+    defaultMessageFormat: "store_hinglish",
     notifications: {
         expiryReminders: true,
         inventoryUpdates: true,
@@ -456,10 +461,15 @@ function getInitialKitchenMemory() {
         averageCookTimeMinutes: 18,
         totalCookedMealsCount: 14,
         monthlyEstimatedSavingsINR: 1450,
+        zeroWasteStreakDays: 5,
+        streakFreezesAvailable: 1,
+        lastWasteDate: null,
+        lastFreezeUsedDate: null,
+        isDemoStreak: true,
     };
 }
 function getInitialBehaviorEvents() {
-    const now = Date.now();
+    const now = BASE_TIMESTAMP;
     return [
         {
             id: "beh-1",
@@ -509,7 +519,7 @@ function getInitialBehaviorEvents() {
 function getInitialRescuePlan() {
     return {
         id: "active-rescue-plan-1",
-        createdAt: new Date().toISOString(),
+        createdAt: BASE_ISO_STRING,
         title: "3-Day Food-Waste Rescue Plan",
         targetDurationDays: 3,
         status: "active",
@@ -525,7 +535,7 @@ function getInitialRescuePlan() {
                 recipeTitle: "Caramelized Banana Pancakes",
                 cookingTimeMinutes: 15,
                 status: "completed",
-                completedAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+                completedAt: new Date(BASE_TIMESTAMP - 1000 * 60 * 60 * 3).toISOString(),
                 rescuedIngredients: [
                     {
                         inventoryItemId: "sample-bananas",
@@ -543,7 +553,7 @@ function getInitialRescuePlan() {
                         name: "Bananas",
                         quantityDeducted: 2,
                         unit: "pcs",
-                        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+                        timestamp: new Date(BASE_TIMESTAMP - 1000 * 60 * 60 * 3).toISOString(),
                     },
                 ],
             },

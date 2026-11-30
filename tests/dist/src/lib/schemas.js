@@ -118,6 +118,7 @@ exports.AssistantResponseSchema = zod_1.z.object({
     action: exports.AssistantActionTypeEnum,
     requiresConfirmation: zod_1.z.boolean(),
     source: zod_1.z.enum(["gemini-ai", "demo-fallback"]),
+    modelUsed: zod_1.z.string().optional(),
     extractedItems: zod_1.z.array(exports.ExtractedGroceryItemSchema).optional(),
     targetItemName: zod_1.z.string().optional(),
     quantityDelta: zod_1.z.number().optional(),
@@ -142,9 +143,10 @@ exports.UserSettingsSchema = zod_1.z.object({
     voiceAutoListen: zod_1.z.boolean().default(false),
     ttsEnabled: zod_1.z.boolean().default(true),
     preferredUnits: zod_1.z.enum(["Metric", "Imperial"]).default("Metric"),
+    language: zod_1.z.enum(["English", "Hindi", "Hinglish", "Telugu"]).default("English"),
     kiranaPhoneNumber: zod_1.z.string().default("919876543210"),
     defaultMessageFormat: zod_1.z
-        .enum(["store_hinglish", "store_english", "family_hinglish"])
+        .enum(["store_hinglish", "store_english", "family_hinglish", "store_telugu"])
         .default("store_hinglish"),
     notifications: zod_1.z.object({
         expiryReminders: zod_1.z.boolean().default(true),

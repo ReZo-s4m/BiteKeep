@@ -202,8 +202,74 @@ function extractGroceriesFallback(transcript) {
     }
     return items;
 }
-function runAssistantFallback(message, inventory, recipes, shoppingList) {
+function runAssistantFallback(message, inventory, recipes, shoppingList, language) {
     const lower = message.toLowerCase().trim();
+    // Telugu language and conversational checks
+    if (lower.includes("telugu") ||
+        lower.includes("తెలుగు") ||
+        lower.includes("namaskaram") ||
+        lower.includes("ela unnav") ||
+        lower.includes("vacha") ||
+        lower.includes("telusa") ||
+        language?.toLowerCase() === "telugu") {
+        if (lower.includes("know") ||
+            lower.includes("speak") ||
+            lower.includes("matlad") ||
+            lower.includes("vacha") ||
+            lower.includes("telusa") ||
+            lower.includes("hi") ||
+            lower.includes("hello") ||
+            lower.includes("namaskaram") ||
+            lower === "telugu" ||
+            lower === "తెలుగు") {
+            return {
+                reply: "నమస్కారం! అవును, నాకు తెలుగు వచ్చు. మీ వంటింట్లోని వస్తువులను ట్రాక్ చేయడానికి, ఆహార వృథాను ఆపడానికి మరియు రుచికరమైన వంటకాలను సూచించడానికి నేను సిద్ధంగా ఉన్నాను. ఈరోజు మీకు ఎలా సహాయపడగలను?",
+                action: "GENERAL_ANSWER",
+                requiresConfirmation: false,
+                source: "demo-fallback",
+            };
+        }
+    }
+    // Greetings & Friendly Check-in (English, Hinglish)
+    if (lower === "hi" ||
+        lower === "hello" ||
+        lower === "hey" ||
+        lower === "yo" ||
+        lower.startsWith("hi ") ||
+        lower.startsWith("hello ") ||
+        lower.startsWith("hey ") ||
+        lower.includes("good morning") ||
+        lower.includes("good evening") ||
+        lower.includes("good afternoon") ||
+        lower.includes("namaste") ||
+        lower.includes("kaise ho") ||
+        lower.includes("kya haal")) {
+        const isHinglish = language === "Hinglish" ||
+            lower.includes("kaise") ||
+            lower.includes("kya haal") ||
+            lower.includes("namaste");
+        return {
+            reply: isHinglish
+                ? "Namaste! Main Byte AI hoon, aapka kitchen copilot. Main aapki shopping track karne, expiry bachane aur recipe plan karne me madad kar sakta hoon. Aaj kya banayein?"
+                : "Hello! I'm Byte AI, your BiteKeep kitchen copilot. I can log what you bought, warn you before food expires, suggest recipes from what you already have, and help you save money. What can I do for you today?",
+            action: "GENERAL_ANSWER",
+            requiresConfirmation: false,
+            source: "demo-fallback",
+        };
+    }
+    // Model inquiry
+    if (lower.includes("which model") ||
+        lower.includes("what model") ||
+        lower.includes("which gemini") ||
+        lower.includes("what ai")) {
+        return {
+            reply: "I am Byte AI, powered by Google Gemini (Gemini 3.1 Flash-Lite) optimized for ultra-fast kitchen voice commands and zero-waste planning!",
+            action: "GENERAL_ANSWER",
+            requiresConfirmation: false,
+            source: "demo-fallback",
+            modelUsed: "gemini-3.1-flash-lite",
+        };
+    }
     // 0. Rescue Plan Intent (English & Hindi/Hinglish)
     if (lower.includes("plan banao") ||
         lower.includes("plan bana") ||
@@ -413,6 +479,57 @@ function runAssistantFallback(message, inventory, recipes, shoppingList) {
         return {
             reply: `You currently have ${inventory.length} items tracked in your kitchen across Refrigerator, Freezer, and Pantry.`,
             action: "QUERY_INVENTORY",
+            requiresConfirmation: false,
+            source: "demo-fallback",
+        };
+    }
+    // 8. Telugu conversational queries
+    if (lower.includes("telugu") ||
+        lower.includes("telusa") ||
+        lower.includes("matladu") ||
+        lower.includes("vacha")) {
+        return {
+            reply: "నమస్తే! అవును, నాకు తెలుగు వచ్చు. (Namaste! Yes, I know Telugu!) మీ వంటింట్లోని వస్తువులను ట్రాక్ చేయడానికి, ఆహార వృధా అరికట్టడానికి మరియు రుచికరమైన వంటకాలను సూచించడానికి నేను సిద్ధంగా ఉన్నాను. ఈరోజు నేను మీకు ఎలా సహాయపడగలను?",
+            action: "GENERAL_ANSWER",
+            requiresConfirmation: false,
+            source: "demo-fallback",
+        };
+    }
+    // 9. Hindi & Hinglish conversational queries
+    if (lower.includes("hindi") ||
+        lower.includes("kaise ho") ||
+        lower.includes("kya haal") ||
+        lower.includes("namaste")) {
+        return {
+            reply: "नमस्ते! हाँ, मैं हिंदी और Hinglish समझता हूँ। आपके किचन में सामान जोड़ने, एक्सपायरी ट्रैक करने और आज के लिए रेसिपी चुनने में मैं आपकी पूरी मदद कर सकता हूँ।",
+            action: "GENERAL_ANSWER",
+            requiresConfirmation: false,
+            source: "demo-fallback",
+        };
+    }
+    // 10. Greetings & Friendly Check-in
+    if (lower === "hi" ||
+        lower === "hello" ||
+        lower === "hey" ||
+        lower.startsWith("hi ") ||
+        lower.startsWith("hello ") ||
+        lower.startsWith("hey ") ||
+        lower.includes("good morning") ||
+        lower.includes("good evening")) {
+        return {
+            reply: "Hello! I'm Byte AI, your kitchen copilot. I can log what you bought, warn you before food expires, suggest recipes from what you already have, and help you save money. What can I do for you today?",
+            action: "GENERAL_ANSWER",
+            requiresConfirmation: false,
+            source: "demo-fallback",
+        };
+    }
+    // 11. Assistant Identity / Capability queries
+    if (lower.includes("who are you") ||
+        lower.includes("what can you do") ||
+        lower.includes("help me")) {
+        return {
+            reply: "I'm Byte AI! I keep track of your kitchen inventory across the fridge, freezer, and pantry. Tell me what you bought, ask what's expiring, or ask for meal ideas to rescue ingredients before they go to waste.",
+            action: "GENERAL_ANSWER",
             requiresConfirmation: false,
             source: "demo-fallback",
         };

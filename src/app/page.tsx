@@ -235,6 +235,7 @@ function RecipeCardMotion({
                 <motion.span
                   initial={{ scale: 0.8 }}
                   animate={{ scale: 1 }}
+                  suppressHydrationWarning
                   className="rounded-full bg-[#E41D2D]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#C81929]"
                 >
                   Uses {expiringIngredientsUsed.map((i) => i.name).join(", ")}
@@ -250,10 +251,10 @@ function RecipeCardMotion({
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#ECEAE7] text-xs">
             <div className="flex items-center gap-3">
-              <span className="font-semibold text-[#397A52]">
+              <span suppressHydrationWarning className="font-semibold text-[#397A52]">
                 {availableIngredients.length} in kitchen
               </span>
-              <span className="text-[#777777]">
+              <span suppressHydrationWarning className="text-[#777777]">
                 {missingIngredients.length === 0
                   ? "All ingredients ready"
                   : `${missingIngredients.length} missing`}
@@ -551,13 +552,6 @@ export default function OverviewPage() {
               animate={{ opacity: 1, scale: 1 }}
               className="rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl p-8 text-center shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
             >
-              <motion.div
-                animate={{ rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                style={{ fontSize: "2rem", marginBottom: "0.5rem" }}
-              >
-
-              </motion.div>
               <p className="text-base font-semibold text-[#1B1B1B]">
                 Everything is fresh!
               </p>
@@ -566,75 +560,81 @@ export default function OverviewPage() {
               </p>
             </motion.div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {expiringItems.map(({ item }, idx) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: 0.08 * idx,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  className="group rounded-2xl ft-glass-card overflow-hidden hover:border-white hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] transition-all flex flex-col"
-                >
-                  <div className="relative h-36 bg-[#ECEAE7] overflow-hidden">
-                    <motion.img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover"
-                      whileHover={{ scale: 1.08 }}
-                      transition={{ duration: 0.5 }}
-                    />
-                    <div className="absolute top-3 left-3">
-                      <FreshnessBadge
-                        expiryDate={item.expiryDate}
-                        isEstimated={item.isEstimatedExpiry}
-                        compact
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" suppressHydrationWarning>
+              {mounted ? (
+                expiringItems.map(({ item }, idx) => (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: 0.08 * idx,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    className="group rounded-2xl ft-glass-card overflow-hidden hover:border-white hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] transition-all flex flex-col"
+                  >
+                    <div className="relative h-36 bg-[#ECEAE7] overflow-hidden">
+                      <motion.img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover"
+                        whileHover={{ scale: 1.08 }}
+                        transition={{ duration: 0.5 }}
                       />
-                    </div>
-                  </div>
-                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                    <div>
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-bold text-base text-[#1B1B1B]">
-                          {item.name}
-                        </h3>
-                        <span className="font-mono text-xs font-semibold text-[#777777]">
-                          {item.quantity} {item.unit}
-                        </span>
+                      <div className="absolute top-3 left-3">
+                        <FreshnessBadge
+                          expiryDate={item.expiryDate}
+                          isEstimated={item.isEstimatedExpiry}
+                          compact
+                        />
                       </div>
-                      <p className="text-xs text-[#777777] mt-0.5">
-                        {item.storage} Â· {item.category}
-                      </p>
                     </div>
-                    <div className="flex items-center gap-2 pt-2 border-t border-[#ECEAE7]">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          consumeInventoryItem(item.id, 1);
-                          showToast({
-                            title: `Marked 1 ${item.unit} ${item.name} as used`,
-                            variant: "success",
-                          });
-                        }}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F7F5F2] px-2.5 py-1.5 text-xs font-semibold text-[#1B1B1B] hover:bg-[#397A52] hover:text-white transition-colors"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Used 1
-                      </button>
-                      <Link
-                        href="/recipes"
-                        className="inline-flex items-center justify-center rounded-lg border border-[#ECEAE7] px-2.5 py-1.5 text-xs font-semibold text-[#1B1B1B] hover:border-[#E41D2D] hover:text-[#E41D2D] transition-colors"
-                      >
-                        Cook
-                      </Link>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <h3 suppressHydrationWarning className="font-bold text-base text-[#1B1B1B]">
+                            {translateItemName(item.name, settings.language)}
+                          </h3>
+                          <span suppressHydrationWarning className="font-mono text-xs font-semibold text-[#777777]">
+                            {item.quantity} {translateUnit(item.unit, settings.language)}
+                          </span>
+                        </div>
+                        <p suppressHydrationWarning className="text-xs text-[#777777] mt-0.5">
+                          {translateStorage(item.storage, settings.language)} &middot; {translateCategory(item.category, settings.language)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 pt-2 border-t border-[#ECEAE7]">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            consumeInventoryItem(item.id, 1);
+                            showToast({
+                              title: `Marked 1 ${item.unit} ${item.name} as used`,
+                              variant: "success",
+                            });
+                          }}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#F7F5F2] px-2.5 py-1.5 text-xs font-semibold text-[#1B1B1B] hover:bg-[#397A52] hover:text-white transition-colors cursor-pointer"
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Used 1
+                        </button>
+                        <Link
+                          href="/recipes"
+                          className="inline-flex items-center justify-center rounded-lg border border-[#ECEAE7] px-2.5 py-1.5 text-xs font-semibold text-[#1B1B1B] hover:border-[#E41D2D] hover:text-[#E41D2D] transition-colors"
+                        >
+                          Cook
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                ))
+              ) : (
+                <div className="col-span-full h-36 flex items-center justify-center rounded-2xl bg-white/40 animate-pulse text-xs text-[#777777]">
+                  Loading kitchen inventory...
+                </div>
+              )}
             </div>
           )}
         </section>
@@ -664,26 +664,32 @@ export default function OverviewPage() {
               </Link>
             </div>
 
-            <div className="space-y-4">
-              {scoredRecipes.map(
-                (
-                  {
-                    recipe,
-                    availableIngredients,
-                    missingIngredients,
-                    expiringIngredientsUsed,
-                  },
-                  idx
-                ) => (
-                  <RecipeCardMotion
-                    key={recipe.id}
-                    recipe={recipe}
-                    availableIngredients={availableIngredients}
-                    missingIngredients={missingIngredients}
-                    expiringIngredientsUsed={expiringIngredientsUsed}
-                    idx={idx}
-                  />
+            <div className="space-y-4" suppressHydrationWarning>
+              {mounted ? (
+                scoredRecipes.map(
+                  (
+                    {
+                      recipe,
+                      availableIngredients,
+                      missingIngredients,
+                      expiringIngredientsUsed,
+                    },
+                    idx
+                  ) => (
+                    <RecipeCardMotion
+                      key={recipe.id}
+                      recipe={recipe}
+                      availableIngredients={availableIngredients}
+                      missingIngredients={missingIngredients}
+                      expiringIngredientsUsed={expiringIngredientsUsed}
+                      idx={idx}
+                    />
+                  )
                 )
+              ) : (
+                <div className="h-32 flex items-center justify-center rounded-2xl bg-white/40 animate-pulse text-xs text-[#777777]">
+                  Loading recipes...
+                </div>
               )}
             </div>
           </section>

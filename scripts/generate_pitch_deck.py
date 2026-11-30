@@ -18,17 +18,17 @@ from reportlab.platypus import (
 from reportlab.pdfgen import canvas
 
 # Define brand color palette
-PRIMARY = colors.HexColor("#E41D2D")       # BiteKeep Cranberry Red
-PRIMARY_LIGHT = colors.HexColor("#FDF2F2") # Tinted Cranberry
-DARK = colors.HexColor("#1B1B1B")          # Charcoal / Ebony
-DARK_PANEL = colors.HexColor("#262626")    # Rich Dark
-SECONDARY = colors.HexColor("#397A52")    # Sage / Fresh Produce Green
-SECONDARY_LIGHT = colors.HexColor("#F0F7F3") # Soft Green Tint
-ACCENT_AMBER = colors.HexColor("#D97706") # Amber / Warning
-AMBER_LIGHT = colors.HexColor("#FFFBEB")  # Soft Amber Tint
-BG_LIGHT = colors.HexColor("#F9F8F6")     # Warm Soft Off-White
-TEXT_MUTED = colors.HexColor("#555555")   # Muted Slate
-BORDER_LIGHT = colors.HexColor("#E2E0DB") # Border Gray
+PRIMARY = colors.HexColor("#E41D2D")        # BiteKeep Cranberry Red
+PRIMARY_LIGHT = colors.HexColor("#FDF2F2")  # Tinted Cranberry
+DARK = colors.HexColor("#1B1B1B")           # Charcoal / Ebony
+DARK_PANEL = colors.HexColor("#262626")     # Rich Dark
+SECONDARY = colors.HexColor("#397A52")     # Sage / Fresh Produce Green
+SECONDARY_LIGHT = colors.HexColor("#F0F7F3")# Soft Green Tint
+ACCENT_AMBER = colors.HexColor("#D97706")  # Amber / Warning
+AMBER_LIGHT = colors.HexColor("#FFFBEB")   # Soft Amber Tint
+BG_LIGHT = colors.HexColor("#F9F8F6")      # Warm Soft Off-White
+TEXT_MUTED = colors.HexColor("#555555")    # Muted Slate
+BORDER_LIGHT = colors.HexColor("#E2E0DB")  # Border Gray
 WHITE = colors.HexColor("#FFFFFF")
 
 class NumberedCanvas(canvas.Canvas):
@@ -63,7 +63,7 @@ class NumberedCanvas(canvas.Canvas):
             self.drawString(54, 792, "BITEKEEP")
             self.setFont("Helvetica", 8)
             self.setFillColor(TEXT_MUTED)
-            self.drawString(104, 792, "|   Scalar Hackathon Round 2 Submission — Everyday Access for All")
+            self.drawString(104, 792, "|   Scalar Hackathon Round 2: Everyday Access for All")
             
             self.setStrokeColor(BORDER_LIGHT)
             self.setLineWidth(0.75)
@@ -98,38 +98,38 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "CoverTitle",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=30,
-        leading=36,
+        fontSize=28,
+        leading=34,
         textColor=DARK,
-        spaceAfter=6,
+        spaceAfter=5,
     )
 
     tagline_style = ParagraphStyle(
         "CoverTagline",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=14,
-        leading=18,
+        fontSize=13,
+        leading=17,
         textColor=PRIMARY,
-        spaceAfter=15,
+        spaceAfter=14,
     )
 
     h1_style = ParagraphStyle(
         "SectionHeading",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=18,
-        leading=22,
+        fontSize=17,
+        leading=21,
         textColor=DARK,
-        spaceAfter=4,
+        spaceAfter=3,
     )
 
     h2_style = ParagraphStyle(
         "SubSectionHeading",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=11,
-        leading=15,
+        fontSize=10.5,
+        leading=14,
         textColor=DARK,
         spaceAfter=3,
     )
@@ -138,18 +138,18 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "SectionSub",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=9.5,
-        leading=13,
+        fontSize=9,
+        leading=12.5,
         textColor=TEXT_MUTED,
-        spaceAfter=10,
+        spaceAfter=9,
     )
 
     body_style = ParagraphStyle(
         "BodyDark",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.5,
-        leading=12,
+        fontSize=8,
+        leading=11.5,
         textColor=DARK,
     )
 
@@ -157,8 +157,8 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "BodyMuted",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8,
-        leading=11,
+        fontSize=7.5,
+        leading=10.5,
         textColor=TEXT_MUTED,
     )
 
@@ -166,8 +166,8 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "BoldLabel",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=8.5,
-        leading=11.5,
+        fontSize=8,
+        leading=11,
         textColor=DARK,
     )
 
@@ -175,17 +175,8 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "WhiteBody",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.5,
-        leading=12,
-        textColor=WHITE,
-    )
-
-    white_heading = ParagraphStyle(
-        "WhiteHeading",
-        parent=styles["Normal"],
-        fontName="Helvetica-Bold",
-        fontSize=12,
-        leading=15,
+        fontSize=8,
+        leading=11.5,
         textColor=WHITE,
     )
 
@@ -193,8 +184,8 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "CalloutText",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=8.5,
-        leading=12,
+        fontSize=8,
+        leading=11.5,
         textColor=DARK,
     )
 
@@ -202,8 +193,8 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "TableHeader",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=8,
-        leading=10,
+        fontSize=7.5,
+        leading=9.5,
         textColor=DARK,
     )
 
@@ -211,62 +202,62 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         "TableCell",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=7.5,
-        leading=10,
+        fontSize=7,
+        leading=9.5,
         textColor=DARK,
     )
 
     story = []
 
     # =========================================================================
-    # SLIDE 1: COVER SLIDE
+    # SLIDE 1: COVER SLIDE & CORE THESIS
     # =========================================================================
-    story.append(Spacer(1, 20))
+    story.append(Spacer(1, 14))
     story.append(Paragraph("BiteKeep", title_style))
     story.append(Paragraph("&ldquo;Your kitchen remembers. You just talk.&rdquo;", tagline_style))
-    story.append(HRFlowable(width="100%", thickness=2.5, color=PRIMARY, spaceAfter=14))
+    story.append(HRFlowable(width="100%", thickness=2.5, color=PRIMARY, spaceAfter=12))
 
-    overview_box = [
+    cover_cards = [
         [
             Paragraph("<b>Challenge Theme</b>", bold_label),
             Paragraph("<b>Scalar Hackathon Round 2: Everyday Access for All</b>", body_style),
         ],
         [
-            Paragraph("<b>Core Thesis</b>", bold_label),
-            Paragraph("Household food waste in Indian homes is a product of chaotic pantry friction. Manual inventory apps fail because typing after grocery shopping is abandoned within days. BiteKeep turns speaking into structured kitchen intelligence—zero typing required.", body_style),
+            Paragraph("<b>One Core Flow</b>", bold_label),
+            Paragraph("<b>Speak Groceries &rarr; Confirm & Track Expiry &rarr; Get Meal Rescue Suggestions.</b> Eliminates typing friction by transforming natural speech into automated kitchen intelligence.", body_style),
         ],
         [
-            Paragraph("<b>Multilingual Scope</b>", bold_label),
-            Paragraph("Native voice-first interaction across <b>English</b>, <b>Hinglish</b> (<i>'Doodh aur tamatar add karo'</i>), and <b>Telugu</b> (<i>'పాలకూర మరియు టమోటాలు'</i>).", body_style),
+            Paragraph("<b>Multilingual Reality</b>", bold_label),
+            Paragraph("Native voice-first accessibility across <b>English</b>, <b>Hinglish</b> (<i>'Doodh aur tamatar add karo'</i>), and <b>Telugu</b> (<i>'పాలకూర మరియు టమోటాలు'</i>).", body_style),
         ],
         [
-            Paragraph("<b>Repository & Deliverable</b>", bold_label),
-            Paragraph("<b>GitHub:</b> <font color='#E41D2D'>https://github.com/ReZo-s4m/BiteKeep</font> (Public, zero API secrets needed to build & run offline fallback). Full test suite with 21/21 integration tests passing.", body_style),
+            Paragraph("<b>Repository & Prototype</b>", bold_label),
+            Paragraph("<b>GitHub:</b> <font color='#E41D2D'>https://github.com/ReZo-s4m/BiteKeep</font> (Public repository, runs offline without secret API keys, 21-step integration test suite passing 100%).", body_style),
         ],
     ]
-    t_overview = Table(overview_box, colWidths=[120, 367])
-    t_overview.setStyle(TableStyle([
+    t_cover = Table(cover_cards, colWidths=[120, 367])
+    t_cover.setStyle(TableStyle([
         ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
         ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
         ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 7),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 7),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
         ("LEFTPADDING", (0,0), (-1,-1), 9),
         ("RIGHTPADDING", (0,0), (-1,-1), 9),
     ]))
-    story.append(t_overview)
-    story.append(Spacer(1, 14))
+    story.append(t_cover)
+    story.append(Spacer(1, 12))
 
     # Hero visual preview
     if os.path.exists("docs/screenshots/overview-hero.jpg"):
-        img_hero = Image("docs/screenshots/overview-hero.jpg", width=487, height=210)
+        img_hero = Image("docs/screenshots/overview-hero.jpg", width=487, height=215)
         story.append(img_hero)
     story.append(Spacer(1, 10))
 
     banner_table = Table([[
         Paragraph(
-            "<b>Key Hackathon Highlights:</b> Voice-First Groceries Intake &bull; Gemini 3.1 Flash-Lite AI Copilot &bull; Multi-Day Rescue Engine &bull; Duplicate-Free Kirana WhatsApp Orders &bull; Works 100% Offline with Local Fallback",
+            "<b>Round 2 Executive Summary:</b> Voice-Driven Grocery Intake &bull; Gemini 3.1 Flash-Lite AI Copilot &bull; Multi-Day Food Rescue Plans &bull; Duplicate-Free Kirana Orders &bull; Fully Operational Prototype",
             white_body
         )
     ]], colWidths=[487])
@@ -286,25 +277,25 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
     # SLIDE 2: THE REAL PROBLEM IN INDIAN KITCHENS
     # =========================================================================
     story.append(Paragraph("The Problem in Indian Kitchens", h1_style))
-    story.append(Paragraph("Food waste is not intentional—it is a friction problem created by busy urban routines.", subtitle_style))
+    story.append(Paragraph("Food waste is not deliberate—it is a friction problem created by busy urban routines.", subtitle_style))
     story.append(Spacer(1, 4))
 
     problem_cards = [
         [
-            Paragraph("<b>1. The Hidden Spoilage Trap</b>", bold_label),
+            Paragraph("<b>1. Highly Perishable Staples</b>", bold_label),
             Paragraph("<b>2. The Typing Friction Barrier</b>", bold_label),
         ],
         [
-            Paragraph("Indian cooking relies heavily on highly perishable staples: fresh milk, paneer, coriander, spinach, and tomatoes. Groceries get pushed to the back of the refrigerator or pantry shelves and spoil silently before anyone remembers to cook them.", body_style),
-            Paragraph("Every existing grocery app demands manual data entry: barcode scanning, selecting dropdowns, and typing weights. When returning home tired with grocery bags, nobody wants to type. Manual apps are abandoned almost immediately.", body_style),
+            Paragraph("Indian cooking is heavily centered on fresh produce and dairy with short shelf-lives: milk, paneer, spinach, coriander, and tomatoes. Groceries get placed deep in refrigerator shelves and spoil before families remember to use them.", body_style),
+            Paragraph("Existing kitchen apps require manual text entry, barcode scans, and complex category selectors. After returning home tired with grocery bags, nobody wants to type. Manual apps are abandoned almost immediately.", body_style),
         ],
         [
             Paragraph("<b>3. Accidental Duplicate Purchases</b>", bold_label),
-            Paragraph("<b>4. Messy Kitchen Disconnect</b>", bold_label),
+            Paragraph("<b>4. Messy Cooking Environment</b>", bold_label),
         ],
         [
-            Paragraph("When family members head to the local Kirana store or open quick-commerce apps, they guess what is already stocked at home. Households routinely repurchase staples they already own while older items expire unnoticed.", body_style),
-            Paragraph("Cooking is a hands-on activity involving water, oil, turmeric, and flour. Home cooks cannot operate touchscreens with messy hands to check recipe steps, substitution ideas, or ingredient quantities.", body_style),
+            Paragraph("When family members visit local Kirana stores or open quick-commerce apps, they guess what is already stocked at home. Households routinely repurchase items they already have while older inventory rots.", body_style),
+            Paragraph("Cooking is a hands-on activity involving water, oil, turmeric, and flour. Home cooks cannot touch screens while cooking to look up substitutions, verify cooking times, or check recipe steps.", body_style),
         ],
     ]
     t_prob = Table(problem_cards, colWidths=[238, 239])
@@ -313,378 +304,110 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
         ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 7),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 7),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
         ("LEFTPADDING", (0,0), (-1,-1), 9),
         ("RIGHTPADDING", (0,0), (-1,-1), 9),
     ]))
     story.append(t_prob)
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 12))
 
-    story.append(Paragraph("How Indian Kitchen Realities Differ From Western Apps", h2_style))
+    story.append(Paragraph("Household Savings Benchmark & Methodology", h2_style))
     story.append(Spacer(1, 2))
 
-    comparison_data = [
+    savings_box = [
         [
-            Paragraph("<b>Dimension</b>", table_header),
-            Paragraph("<b>Typical Western Pantry App</b>", table_header),
-            Paragraph("<b>Indian Reality & BiteKeep Approach</b>", table_header),
-        ],
-        [
-            Paragraph("<b>Input Mechanism</b>", table_cell),
-            Paragraph("Barcode scanning of pre-packaged boxes.", table_cell),
-            Paragraph("<b>Voice-First Speech:</b> Loose vegetables, unpackaged dairy, and Kirana bags have no barcodes.", table_cell),
-        ],
-        [
-            Paragraph("<b>Language Reality</b>", table_cell),
-            Paragraph("Monolingual English interfaces.", table_cell),
-            Paragraph("<b>Multilingual / Code-Mixed:</b> Natural Hinglish and Telugu voice commands natively understood.", table_cell),
-        ],
-        [
-            Paragraph("<b>Ordering Channel</b>", table_cell),
-            Paragraph("Amazon / Supermarket API checkout.", table_cell),
-            Paragraph("<b>WhatsApp Kirana Restock:</b> Formatted order messages sent directly to neighbourhood grocers.", table_cell),
-        ],
-        [
-            Paragraph("<b>Cooking Style</b>", table_cell),
-            Paragraph("Rigid, single-serving Western recipes.", table_cell),
-            Paragraph("<b>Rescue Meals:</b> Curries, cutlets, and stir-fries designed dynamically around expiring items.", table_cell),
-        ],
-    ]
-    t_comp = Table(comparison_data, colWidths=[100, 185, 202])
-    t_comp.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,0), PRIMARY_LIGHT),
-        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
-        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 5),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 5),
-        ("LEFTPADDING", (0,0), (-1,-1), 6),
-        ("RIGHTPADDING", (0,0), (-1,-1), 6),
-    ]))
-    story.append(t_comp)
-
-    story.append(PageBreak())
-
-    # =========================================================================
-    # SLIDE 3: TARGET USERS & WHY VOICE MATTERS
-    # =========================================================================
-    story.append(Paragraph("Target Users & Why Voice Matters", h1_style))
-    story.append(Paragraph("Voice is not a gimmick in a kitchen—it is the only frictionless human interface.", subtitle_style))
-    story.append(Spacer(1, 4))
-
-    persona_cards = [
-        [
-            Paragraph("<b>Persona 1: Busy Working Couples</b>", bold_label),
-            Paragraph("<b>Persona 2: Multi-Generational Families</b>", bold_label),
-        ],
-        [
-            Paragraph("<b>Scenario:</b> Arrive home at 8:00 PM with grocery bags.<br/><b>Pain:</b> No time to log items or plan meals; produce goes bad.<br/><b>Voice Fix:</b> Unpack bags while saying: <i>'I bought 1L milk, paneer, and 4 tomatoes'</i>. Done in 4 seconds.", body_style),
-            Paragraph("<b>Scenario:</b> Elders and homemakers managing kitchen daily.<br/><b>Pain:</b> Uncomfortable with complex English menus and forms.<br/><b>Voice Fix:</b> Speak naturally in native Telugu or Hinglish (<i>'పాలకూర మరియు టమోటాలు'</i>) with audio confirmations.", body_style),
-        ],
-        [
-            Paragraph("<b>Persona 3: The Active Home Cook</b>", bold_label),
-            Paragraph("<b>Persona 4: The Budget-Conscious Household</b>", bold_label),
-        ],
-        [
-            Paragraph("<b>Scenario:</b> In the middle of sautéing onions on high heat.<br/><b>Pain:</b> Missing cream or paneer; hands are wet with water and oil.<br/><b>Voice Fix:</b> Tap the floating Byte AI orb or ask: <i>'What can I substitute for cream?'</i> Instant spoken answer.", body_style),
-            Paragraph("<b>Scenario:</b> Kirana shopping trips every weekend.<br/><b>Pain:</b> Accidental duplicate buys waste Rs. 1,200–Rs. 1,500/month.<br/><b>Voice Fix:</b> WhatsApp Kirana restock checks live pantry before drafting order text with duplicate warnings.", body_style),
-        ],
-    ]
-    t_persona = Table(persona_cards, colWidths=[238, 239])
-    t_persona.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
-        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
-        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 7),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 7),
-        ("LEFTPADDING", (0,0), (-1,-1), 9),
-        ("RIGHTPADDING", (0,0), (-1,-1), 9),
-    ]))
-    story.append(t_persona)
-    story.append(Spacer(1, 14))
-
-    why_voice_box = [
-        [
-            Paragraph("<b>Why Voice-First Fits 'Everyday Access for All'</b>", bold_label),
+            Paragraph("<b>Illustrative Urban Household Benchmark:</b>", bold_label),
         ],
         [
             Paragraph(
-                "1. <b>Zero Literacy/Typing Barrier:</b> Older family members or non-tech-savvy cooks who struggle with complex form inputs can speak to their kitchen naturally.<br/>"
-                "2. <b>Zero In-Kitchen Distraction:</b> Wet or flour-covered hands never need to touch screens. Audio narration reads recipe instructions aloud.<br/>"
-                "3. <b>Zero Barrier to Daily Habit:</b> Speaking takes 3 seconds while putting groceries in the fridge, transforming sporadic inventory tracking into a daily automatic habit.",
+                "&bull; <b>Monthly Grocery Spend:</b> An average urban middle-income household in Tier-1/2 Indian cities spends approximately <b>Rs. 12,000 to Rs. 15,000 per month</b> on groceries and dairy.<br/>"
+                "&bull; <b>Estimated Waste & Duplicate Loss:</b> Industry estimates indicate ~8% to 12% of purchased fresh groceries spoil or are redundantly purchased due to lack of visibility.<br/>"
+                "&bull; <b>Target Savings:</b> Preventing forgotten milk, paneer, and greens while stopping duplicate Kirana purchases represents an estimated <b>Rs. 1,200 to Rs. 1,500 monthly savings</b> per household. <i>(Note: Stated as an illustrative model; actual savings vary by household size, dietary patterns, and cooking frequency.)</i>",
                 callout_text
             )
         ]
     ]
-    t_why_voice = Table(why_voice_box, colWidths=[487])
-    t_why_voice.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,-1), SECONDARY_LIGHT),
-        ("BOX", (0,0), (-1,-1), 1, colors.HexColor("#A7D7B9")),
+    t_savings = Table(savings_box, colWidths=[487])
+    t_savings.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,-1), AMBER_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, ACCENT_AMBER),
         ("VALIGN", (0,0), (-1,-1), "TOP"),
         ("TOPPADDING", (0,0), (-1,-1), 7),
         ("BOTTOMPADDING", (0,0), (-1,-1), 7),
         ("LEFTPADDING", (0,0), (-1,-1), 10),
         ("RIGHTPADDING", (0,0), (-1,-1), 10),
     ]))
-    story.append(t_why_voice)
+    story.append(t_savings)
 
     story.append(PageBreak())
 
     # =========================================================================
-    # SLIDE 4: THE ACTUAL WORKING VOICE-FIRST USER FLOW
+    # SLIDE 3: ADDRESSABLE MARKET & TARGET USERS
     # =========================================================================
-    story.append(Paragraph("The Working Voice-First User Flow", h1_style))
-    story.append(Paragraph("From spoken grocery sentence to automated kitchen rescue—demonstrated in the working prototype.", subtitle_style))
+    story.append(Paragraph("Addressable Market & Target Users", h1_style))
+    story.append(Paragraph("Quantifying the Indian household opportunity for voice-first grocery management.", subtitle_style))
     story.append(Spacer(1, 4))
 
-    # Visual screenshots table: 2 columns
-    flow_images = []
-    if os.path.exists("docs/screenshots/smart-intake-modal.jpg") and os.path.exists("docs/screenshots/byte-ai-copilot.jpg"):
-        img_intake = Image("docs/screenshots/smart-intake-modal.jpg", width=238, height=140)
-        img_copilot = Image("docs/screenshots/byte-ai-copilot.jpg", width=238, height=140)
-        flow_images = [
-            [img_intake, img_copilot],
-            [
-                Paragraph("<b>Step 1 & 2: Multimodal Voice Intake</b><br/>User speaks: <i>'I bought 1L milk, 4 tomatoes and 6 eggs'</i>. AI extracts items with shelf-life estimates.", body_muted),
-                Paragraph("<b>Step 4 & 5: Contextual Byte AI Copilot</b><br/>Tuned into active screen. Speaks English, Hinglish, and Telugu (<i>'నమస్కారం! అవును, నాకు తెలుగు వచ్చు'</i>).", body_muted),
-            ]
-        ]
-        t_flow_imgs = Table(flow_images, colWidths=[240, 240])
-        t_flow_imgs.setStyle(TableStyle([
-            ("VALIGN", (0,0), (-1,-1), "TOP"),
-            ("LEFTPADDING", (0,0), (-1,-1), 0),
-            ("RIGHTPADDING", (0,0), (-1,-1), 0),
-            ("TOPPADDING", (0,0), (-1,-1), 2),
-            ("BOTTOMPADDING", (0,0), (-1,-1), 4),
-        ]))
-        story.append(t_flow_imgs)
-        story.append(Spacer(1, 8))
-
-    flow_steps = [
+    market_data = [
         [
-            Paragraph("<b>Stage</b>", table_header),
-            Paragraph("<b>User Action / Spoken Query</b>", table_header),
-            Paragraph("<b>BiteKeep System Execution</b>", table_header),
+            Paragraph("<b>Market Tier</b>", table_header),
+            Paragraph("<b>Scale & Definition</b>", table_header),
+            Paragraph("<b>Rationale & Strategic Value</b>", table_header),
         ],
         [
-            Paragraph("<b>1. Voice Intake</b>", table_cell),
-            Paragraph("<i>'I bought 1 litre milk, 4 tomatoes, and 200g paneer'</i>", table_cell),
-            Paragraph("Web Speech captures audio. Gemini 3.1 Flash-Lite parses entities, normalizes units, tags storage location (Fridge), and sets default expiry estimates.", table_cell),
+            Paragraph("<b>TAM</b><br/>Total Addressable", table_cell),
+            Paragraph("<b>~330M Households</b><br/>All Indian households across urban and rural demographics.", table_cell),
+            Paragraph("India represents over $600 Billion in annual grocery and food expenditure, dominated by perishable staples and local Kirana commerce.", table_cell),
         ],
         [
-            Paragraph("<b>2. Expiry Radar</b>", table_cell),
-            Paragraph("User views Overview or asks: <i>'What is expiring soon?'</i>", table_cell),
-            Paragraph("Color-coded freshness gauges display urgency (Critical: Bananas, Spinach). Highlights days remaining dynamically.", table_cell),
+            Paragraph("<b>SAM</b><br/>Serviceable Addressable", table_cell),
+            Paragraph("<b>~90M Urban Households</b><br/>Urban Indian homes with active smartphone connectivity.", table_cell),
+            Paragraph("Urban homes regularly purchase fresh produce, use WhatsApp for neighbourhood Kirana communication, and struggle with food storage visibility.", table_cell),
         ],
         [
-            Paragraph("<b>3. Rescue Plan</b>", table_cell),
-            Paragraph("User clicks 'Activate 3-Day Rescue Plan' or asks for meal plan.", table_cell),
-            Paragraph("Algorithm pairs expiring paneer, spinach, and tomatoes into scheduled meals (Spinach Paneer Curry, Tomato Egg Rice).", table_cell),
-        ],
-        [
-            Paragraph("<b>4. Cooking Mode</b>", table_cell),
-            Paragraph("Cook starts recipe; asks: <i>'Substitute for cream?'</i>", table_cell),
-            Paragraph("In-Cook copilot provides instant substitution advice. Audio narration reads steps aloud. Auto-deducts used ingredients upon completion.", table_cell),
-        ],
-        [
-            Paragraph("<b>5. Kirana Restock</b>", table_cell),
-            Paragraph("User prepares weekly shopping list.", table_cell),
-            Paragraph("Safeguard detects pantry duplicates (<i>'Wait! You already have this in your fridge'</i>). Formats WhatsApp order in English, Hinglish, or Telugu.", table_cell),
+            Paragraph("<b>SOM</b><br/>Serviceable Obtainable", table_cell),
+            Paragraph("<b>~25M Tier-1/2 Households</b><br/>Middle-to-high income urban households spending Rs. 10,000+/mo on groceries.", table_cell),
+            Paragraph("Dual-income professionals, nuclear families, and tech-forward homes in cities like Bengaluru, Hyderabad, NCR, Mumbai, and Pune seeking waste reduction.", table_cell),
         ],
     ]
-    t_flow = Table(flow_steps, colWidths=[90, 195, 197])
-    t_flow.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,0), BG_LIGHT),
-        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
-        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 4),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 4),
-        ("LEFTPADDING", (0,0), (-1,-1), 6),
-        ("RIGHTPADDING", (0,0), (-1,-1), 6),
-    ]))
-    story.append(t_flow)
-
-    story.append(PageBreak())
-
-    # =========================================================================
-    # SLIDE 5: TECHNICAL ARCHITECTURE & TRUE DEPENDENCIES
-    # =========================================================================
-    story.append(Paragraph("Technical Architecture & Dependencies", h1_style))
-    story.append(Paragraph("Accurate reflection of the code running in the GitHub repository.", subtitle_style))
-    story.append(Spacer(1, 4))
-
-    arch_cards = [
-        [
-            Paragraph("<b>1. Speech & Voice Layer</b>", bold_label),
-            Paragraph("<b>2. AI Intelligence Engine</b>", bold_label),
-        ],
-        [
-            Paragraph(
-                "&bull; <b>Primary:</b> Web Speech Recognition API (runs on-device in browser, zero cloud latency, zero cost).<br/>"
-                "&bull; <b>Secondary:</b> MediaRecorder audio capture with Base64 audio streaming to <code>/api/ai/transcribe</code>.<br/>"
-                "&bull; <b>Speech Locales:</b> <code>en-IN</code> (English), <code>hi-IN</code> (Hinglish/Hindi), <code>te-IN</code> (Telugu).",
-                body_style
-            ),
-            Paragraph(
-                "&bull; <b>Model:</b> Google Gemini 3.1 Flash-Lite (via <code>@google/genai</code> SDK, <code>v1beta</code>).<br/>"
-                "&bull; <b>Schema Enforcement:</b> Strict JSON Schema responses for entity extraction, query routing, and confirmation states.<br/>"
-                "&bull; <b>Failover Models:</b> Configured fallbacks to <code>gemini-2.5-flash</code> with 12s timeout protection.",
-                body_style
-            ),
-        ],
-        [
-            Paragraph("<b>3. Deterministic Offline Fallback</b>", bold_label),
-            Paragraph("<b>4. Full-Stack Web Architecture</b>", bold_label),
-        ],
-        [
-            Paragraph(
-                "&bull; <b>Reliability:</b> If Gemini API is rate-limited (429) or internet drops, BiteKeep automatically switches to its local deterministic rule engine.<br/>"
-                "&bull; <b>Regex & Catalogs:</b> Parses quantities, units, and 50+ common Indian groceries completely offline.<br/>"
-                "&bull; <b>Telugu Fallback:</b> Pre-built responses for greetings, identity, and Telugu conversational queries.",
-                body_style
-            ),
-            Paragraph(
-                "&bull; <b>Frontend:</b> Next.js 16 (App Router), React 19, Tailwind CSS v4, Framer Motion.<br/>"
-                "&bull; <b>Backend:</b> Node.js HTTP Server (`PORT=4000`), Prisma ORM, JSON database storage.<br/>"
-                "&bull; <b>Persistence:</b> Hybrid local storage / backend database synchronizer.",
-                body_style
-            ),
-        ],
-    ]
-    t_arch = Table(arch_cards, colWidths=[238, 239])
-    t_arch.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
-        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
-        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 7),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 7),
-        ("LEFTPADDING", (0,0), (-1,-1), 9),
-        ("RIGHTPADDING", (0,0), (-1,-1), 9),
-    ]))
-    story.append(t_arch)
-    story.append(Spacer(1, 14))
-
-    dep_table_data = [
-        [
-            Paragraph("<b>Component</b>", table_header),
-            Paragraph("<b>Technology / Service</b>", table_header),
-            Paragraph("<b>Purpose in Prototype</b>", table_header),
-            Paragraph("<b>Fallback / Resilience Strategy</b>", table_header),
-        ],
-        [
-            Paragraph("<b>Speech Capture</b>", table_cell),
-            Paragraph("Web Speech API", table_cell),
-            Paragraph("Instant voice dictation without audio upload", table_cell),
-            Paragraph("MediaRecorder audio upload &rarr; Gemini speech transcription", table_cell),
-        ],
-        [
-            Paragraph("<b>AI Extraction</b>", table_cell),
-            Paragraph("Gemini 3.1 Flash-Lite", table_cell),
-            Paragraph("Structured JSON parsing & culinary advice", table_cell),
-            Paragraph("Deterministic local regex catalog (zero cloud dependence)", table_cell),
-        ],
-        [
-            Paragraph("<b>UI Framework</b>", table_cell),
-            Paragraph("Next.js 16 + React 19", table_cell),
-            Paragraph("Accessible dashboard, timers, and modals", table_cell),
-            Paragraph("Responsive layout tested across mobile & desktop viewports", table_cell),
-        ],
-        [
-            Paragraph("<b>State Store</b>", table_cell),
-            Paragraph("Node.js + Prisma / LocalStorage", table_cell),
-            Paragraph("Persists household groceries & rescue plans", table_cell),
-            Paragraph("Self-contained JSON demo seed automatically initializes", table_cell),
-        ],
-    ]
-    t_dep = Table(dep_table_data, colWidths=[90, 120, 137, 140])
-    t_dep.setStyle(TableStyle([
+    t_market = Table(market_data, colWidths=[95, 175, 217])
+    t_market.setStyle(TableStyle([
         ("BACKGROUND", (0,0), (-1,0), PRIMARY_LIGHT),
         ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
         ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
         ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 4),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 4),
-        ("LEFTPADDING", (0,0), (-1,-1), 6),
-        ("RIGHTPADDING", (0,0), (-1,-1), 6),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 7),
+        ("RIGHTPADDING", (0,0), (-1,-1), 7),
     ]))
-    story.append(t_dep)
+    story.append(t_market)
+    story.append(Spacer(1, 12))
 
-    story.append(PageBreak())
+    story.append(Paragraph("Target User Personas", h2_style))
+    story.append(Spacer(1, 2))
 
-    # =========================================================================
-    # SLIDE 6: REALISTIC LAUNCH PLAN & HONEST LIMITATIONS
-    # =========================================================================
-    story.append(Paragraph("Launch Plan, Limitations & Next Steps", h1_style))
-    story.append(Paragraph("A grounded roadmap transitioning the working hackathon prototype into production.", subtitle_style))
-    story.append(Spacer(1, 4))
-
-    roadmap_data = [
+    user_cards = [
         [
-            Paragraph("<b>Phase</b>", table_header),
-            Paragraph("<b>Timeline</b>", table_header),
-            Paragraph("<b>Core Objectives & Deliverables</b>", table_header),
-            Paragraph("<b>Success Metric</b>", table_header),
+            Paragraph("<b>Persona A: Busy Working Couples</b>", bold_label),
+            Paragraph("<b>Persona B: Multi-Generational Families</b>", bold_label),
         ],
         [
-            Paragraph("<b>Phase 1: Hackathon Prototype (Current)</b>", table_cell),
-            Paragraph("Now (Round 2)", table_cell),
-            Paragraph("End-to-end working voice intake in 3 languages, 3-day rescue meal planner, step-by-step cooking mode, duplicate-checking Kirana restock, 21-step integration tests.", table_cell),
-            Paragraph("100% test suite pass, zero API secrets needed for offline review.", table_cell),
+            Paragraph("<b>Profile:</b> Young professionals working long hours in tech/services.<br/><b>Pain:</b> Groceries bought over weekends spoil unnoticed in fridge.<br/><b>Voice Fix:</b> 4-second spoken log while unpacking; proactive dinner plans.", body_style),
+            Paragraph("<b>Profile:</b> Homemakers and elders managing kitchen operations.<br/><b>Pain:</b> Uncomfortable typing in English; prefer speaking their language.<br/><b>Voice Fix:</b> Speak naturally in native Telugu or Hinglish with audio readout.", body_style),
         ],
         [
-            Paragraph("<b>Phase 2: Closed Beta</b>", table_cell),
-            Paragraph("Weeks 1–6", table_cell),
-            Paragraph("Deploy as Progressive Web App (PWA) with offline IndexedDB storage. Onboard 100 urban households in Hyderabad and Bengaluru for daily kitchen voice logging.", table_cell),
-            Paragraph("Daily voice retention rate; average grocery savings verified by users.", table_cell),
+            Paragraph("<b>Persona C: Active In-Kitchen Cooks</b>", bold_label),
+            Paragraph("<b>Persona D: Smart Kirana Shoppers</b>", bold_label),
         ],
         [
-            Paragraph("<b>Phase 3: Public Rollout</b>", table_cell),
-            Paragraph("Months 2–4", table_cell),
-            Paragraph("Direct WhatsApp bot integration (voice notes sent directly to BiteKeep number without needing to open browser); Kirana merchant receipt confirmation loops.", table_cell),
-            Paragraph("Active weekly households; reduction in domestic food spoilage.", table_cell),
+            Paragraph("<b>Profile:</b> Daily home cooks preparing multi-course Indian meals.<br/><b>Pain:</b> Messy hands cannot touch phone screens for substitutions.<br/><b>Voice Fix:</b> Hands-free voice assistant answers culinary questions live.", body_style),
+            Paragraph("<b>Profile:</b> Family grocery planners managing recurring weekly orders.<br/><b>Pain:</b> Accidental duplicate purchases waste hundreds of rupees.<br/><b>Voice Fix:</b> Pre-send WhatsApp Kirana check warns of existing inventory.", body_style),
         ],
     ]
-    t_road = Table(roadmap_data, colWidths=[90, 75, 232, 90])
-    t_road.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,0), BG_LIGHT),
-        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
-        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 5),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 5),
-        ("LEFTPADDING", (0,0), (-1,-1), 6),
-        ("RIGHTPADDING", (0,0), (-1,-1), 6),
-    ]))
-    story.append(t_road)
-    story.append(Spacer(1, 14))
-
-    story.append(Paragraph("Honest Technical Limitations & Mitigation Plan", h2_style))
-    story.append(Spacer(1, 3))
-
-    limits_cards = [
-        [
-            Paragraph("<b>Current Limitation</b>", bold_label),
-            Paragraph("<b>Engineering Mitigation in Place / Planned</b>", bold_label),
-        ],
-        [
-            Paragraph("<b>Acoustic Kitchen Noise:</b> Pressure cooker whistles, mixer-grinders, and exhaust fans degrade microphone signal-to-noise ratio.", body_style),
-            Paragraph("Web Speech handles basic noise filtering; planned integration of on-device WebAssembly noise gate filter before audio ingestion.", body_style),
-        ],
-        [
-            Paragraph("<b>Colloquial Regional Dialects:</b> Dialect mixing (e.g. Dakhni Hindi or Telangana Telugu variants) may contain unrecognized slang.", body_style),
-            Paragraph("BiteKeep provides instant visual confirmation cards allowing users to tap and adjust quantities with one touch if transcription is slightly off.", body_style),
-        ],
-        [
-            Paragraph("<b>Intermittent Kitchen Internet:</b> Wi-Fi dead zones in back pantry rooms or kitchens with thick concrete walls.", body_style),
-            Paragraph("Deterministic local regex parser and sample database ensure core tracking, recipes, and shopping lists function even with zero connectivity.", body_style),
-        ],
-    ]
-    t_limits = Table(limits_cards, colWidths=[238, 239])
-    t_limits.setStyle(TableStyle([
+    t_users = Table(user_cards, colWidths=[238, 239])
+    t_users.setStyle(TableStyle([
         ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
         ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
         ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
@@ -694,90 +417,436 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         ("LEFTPADDING", (0,0), (-1,-1), 8),
         ("RIGHTPADDING", (0,0), (-1,-1), 8),
     ]))
-    story.append(t_limits)
+    story.append(t_users)
 
     story.append(PageBreak())
 
     # =========================================================================
-    # SLIDE 7: REAL-WORLD IMPACT & SUBMISSION SUMMARY
+    # SLIDE 4: THE UNMISTAKABLE VOICE-FIRST CORE FLOW
     # =========================================================================
-    story.append(Paragraph("Impact & Hackathon Submission Summary", h1_style))
-    story.append(Paragraph("Built with care for everyday Indian families. Verified with working code.", subtitle_style))
+    story.append(Paragraph("The Unmistakable Voice-First Core Flow", h1_style))
+    story.append(Paragraph("The single end-to-end user journey driving BiteKeep: Speak &rarr; Confirm &rarr; Rescue.", subtitle_style))
     story.append(Spacer(1, 4))
 
-    # Screenshots row: My Kitchen + Rescue Hub
-    if os.path.exists("docs/screenshots/my-kitchen-inventory.jpg") and os.path.exists("docs/screenshots/rescue-hub-radar.jpg"):
-        img_kitchen = Image("docs/screenshots/my-kitchen-inventory.jpg", width=238, height=135)
-        img_rescue = Image("docs/screenshots/rescue-hub-radar.jpg", width=238, height=135)
-        t_shot_row = Table([
-            [img_kitchen, img_rescue],
+    # Real UI Screenshots row: Voice Intake & Copilot
+    if os.path.exists("docs/screenshots/smart-intake-modal.jpg") and os.path.exists("docs/screenshots/byte-ai-copilot.jpg"):
+        img_intake = Image("docs/screenshots/smart-intake-modal.jpg", width=238, height=140)
+        img_copilot = Image("docs/screenshots/byte-ai-copilot.jpg", width=238, height=140)
+        t_shot_flow = Table([
+            [img_intake, img_copilot],
             [
-                Paragraph("<b>My Kitchen Inventory:</b> Search, category filters, and live freshness life gauges.", body_muted),
-                Paragraph("<b>Rescue Hub:</b> Active 3-Day Plan pairing expiring items into scheduled meals.", body_muted),
+                Paragraph("<b>Step 1 & 2: Voice Grocery Dictation</b><br/>User speaks loose produce in English, Hinglish, or Telugu. Live recognition parses line items and assigns shelf-lives.", body_muted),
+                Paragraph("<b>Step 3: Byte AI Meal Rescue Advice</b><br/>Floating copilot identifies expiring ingredients and suggests actionable meals to prevent domestic waste.", body_muted),
             ]
         ], colWidths=[240, 240])
-        t_shot_row.setStyle(TableStyle([
+        t_shot_flow.setStyle(TableStyle([
             ("VALIGN", (0,0), (-1,-1), "TOP"),
             ("LEFTPADDING", (0,0), (-1,-1), 0),
             ("RIGHTPADDING", (0,0), (-1,-1), 0),
             ("TOPPADDING", (0,0), (-1,-1), 2),
             ("BOTTOMPADDING", (0,0), (-1,-1), 4),
         ]))
-        story.append(t_shot_row)
+        story.append(t_shot_flow)
         story.append(Spacer(1, 8))
 
-    impact_summary = [
+    core_flow_table = [
         [
-            Paragraph("<b>Submission Criteria</b>", table_header),
-            Paragraph("<b>BiteKeep Implementation & Verification</b>", table_header),
-            Paragraph("<b>Status</b>", table_header),
+            Paragraph("<b>Stage</b>", table_header),
+            Paragraph("<b>User Spoken Interaction</b>", table_header),
+            Paragraph("<b>BiteKeep System Execution</b>", table_header),
         ],
         [
-            Paragraph("<b>Voice-First Core Flow</b>", table_cell),
-            Paragraph("Main user action (logging groceries and getting cooking rescue advice) is driven by natural speech with audio readouts.", table_cell),
-            Paragraph("<b>VERIFIED</b> (Web Speech & Gemini)", table_cell),
+            Paragraph("<b>1. Voice Intake</b>", table_cell),
+            Paragraph("User holds mic and speaks:<br/><i>'I bought one litre milk, four tomatoes, and 200g paneer'</i><br/>(or Hinglish / Telugu equivalent)", table_cell),
+            Paragraph("Web Speech captures speech locally. Gemini 3.1 Flash-Lite parses items into structured JSON, normalizes units, tags default storage (Fridge), and calculates shelf life.", table_cell),
         ],
         [
-            Paragraph("<b>Real Indian Problem</b>", table_cell),
-            Paragraph("Targets household perishable waste (spinach, milk, paneer), multilingual speech (English/Hinglish/Telugu), and local Kirana restock.", table_cell),
-            Paragraph("<b>VERIFIED</b> (India-Tailored)", table_cell),
+            Paragraph("<b>2. Instant Confirmation</b>", table_cell),
+            Paragraph("User glances at high-contrast review matrix and taps <b>Confirm</b> (or adjusts quantity).", table_cell),
+            Paragraph("Inventory updates instantly. Freshness Life Gauges calculate urgency score based on expiry dates (Critical: Paneer, Milk; Safe: Atta, Rice).", table_cell),
         ],
         [
-            Paragraph("<b>Working Prototype</b>", table_cell),
-            Paragraph("Full-stack Next.js 16 + Node.js application with live assistant, active rescue planner, step timers, and modal dialogs.", table_cell),
-            Paragraph("<b>VERIFIED</b> (Runs on Port 3000)", table_cell),
-        ],
-        [
-            Paragraph("<b>Automated Test Suite</b>", table_cell),
-            Paragraph("21-step end-to-end integration test suite (<code>node tests/dist/tests/test-e2e-workflow.js</code>) verifies all user flows.", table_cell),
-            Paragraph("<b>100% PASS (21/21)</b>", table_cell),
-        ],
-        [
-            Paragraph("<b>Public GitHub Repository</b>", table_cell),
-            Paragraph("Pushed to <b>https://github.com/ReZo-s4m/BiteKeep</b>. Clean README with screenshots; runs offline without secret API keys.", table_cell),
-            Paragraph("<b>PUBLIC & READY</b>", table_cell),
+            Paragraph("<b>3. Meal Rescue Suggestion</b>", table_cell),
+            Paragraph("User asks Byte AI:<br/><i>'What can I cook before my milk and tomatoes expire?'</i>", table_cell),
+            Paragraph("AI pairs expiring milk, tomatoes, and paneer into immediate recipes (e.g. <b>Tomato Paneer Curry</b>). Cook Mode launches with step timers and auto-deduction.", table_cell),
         ],
     ]
-    t_impact = Table(impact_summary, colWidths=[120, 277, 90])
-    t_impact.setStyle(TableStyle([
-        ("BACKGROUND", (0,0), (-1,0), SECONDARY_LIGHT),
+    t_core_flow = Table(core_flow_table, colWidths=[95, 195, 197])
+    t_core_flow.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,0), BG_LIGHT),
         ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
         ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
-        ("VALIGN", (0,0), (-1,-1), "MIDDLE"),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 7),
+        ("RIGHTPADDING", (0,0), (-1,-1), 7),
+    ]))
+    story.append(t_core_flow)
+
+    story.append(PageBreak())
+
+    # =========================================================================
+    # SLIDE 5: FULL-STACK ARCHITECTURE & VERIFIED TECH STACK
+    # =========================================================================
+    story.append(Paragraph("Technical Architecture & Storage", h1_style))
+    story.append(Paragraph("Consistent with the GitHub repository code, Docker Compose, and Prisma schema.", subtitle_style))
+    story.append(Spacer(1, 4))
+
+    tech_stack_cards = [
+        [
+            Paragraph("<b>1. Frontend & Client Voice</b>", bold_label),
+            Paragraph("<b>2. Intelligence & AI Reasoning</b>", bold_label),
+        ],
+        [
+            Paragraph(
+                "&bull; <b>Framework:</b> Next.js 16 (App Router) + React 19.<br/>"
+                "&bull; <b>Styling & Motion:</b> Tailwind CSS v4, Framer Motion.<br/>"
+                "&bull; <b>Speech Layer:</b> Client-side Web Speech Recognition API (runs on-device with zero latency) + MediaRecorder fallback.<br/>"
+                "&bull; <b>Speech Locales:</b> <code>en-IN</code>, <code>hi-IN</code>, <code>te-IN</code>.",
+                body_style
+            ),
+            Paragraph(
+                "&bull; <b>Primary Model:</b> Google Gemini 3.1 Flash-Lite (via <code>@google/genai</code> SDK, <code>v1beta</code>).<br/>"
+                "&bull; <b>Strict JSON Schema:</b> Type-enforced schemas for extracted items, query classification, and confirmation states.<br/>"
+                "&bull; <b>Timeout Protection:</b> 12s timeout with automated failover handling.",
+                body_style
+            ),
+        ],
+        [
+            Paragraph("<b>3. Hybrid Storage Architecture</b>", bold_label),
+            Paragraph("<b>4. Precise Offline Scope</b>", bold_label),
+        ],
+        [
+            Paragraph(
+                "&bull; <b>Production / Containers:</b> PostgreSQL 16 container managed via Prisma ORM (configured in <code>compose.yaml</code> and <code>backend/prisma/schema.prisma</code>).<br/>"
+                "&bull; <b>Local Dev Prototype:</b> Node.js server with file-backed JSON database (<code>backend/data/kitchen-db.json</code>) for zero-setup running.<br/>"
+                "&bull; <b>Client Cache:</b> <code>localStorage</code> for sub-millisecond offline reads.",
+                body_style
+            ),
+            Paragraph(
+                "&bull; <b>What Works Offline:</b> Web Speech in Chromium browsers, local regex ingredient catalog, inventory search/updates, cached recipe steps, step timers, and pre-programmed Telugu/English replies.<br/>"
+                "&bull; <b>What Requires Network:</b> Open-ended conversational reasoning and Base64 audio transcription via Gemini API.",
+                body_style
+            ),
+        ],
+    ]
+    t_tech = Table(tech_stack_cards, colWidths=[238, 239])
+    t_tech.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
+        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 8),
+        ("RIGHTPADDING", (0,0), (-1,-1), 8),
+    ]))
+    story.append(t_tech)
+    story.append(Spacer(1, 12))
+
+    diag_box = [
+        [
+            Paragraph("<b>Verified System Data Flow:</b>", bold_label),
+        ],
+        [
+            Paragraph(
+                "<b>[Spoken Voice]</b> &rarr; <b>[Web Speech API (Client)]</b> &rarr; <b>[Next.js API Route (JSON Schema)]</b> &rarr; "
+                "<b>[Google Gemini 3.1 Flash-Lite]</b> <i>(or Offline Regex Parser if rate-limited)</i> &rarr; "
+                "<b>[Hybrid DB: Postgres / Prisma / JSON Store]</b> &rarr; <b>[Freshness Gauge & Rescue Hub UI]</b>",
+                callout_text
+            )
+        ]
+    ]
+    t_diag = Table(diag_box, colWidths=[487])
+    t_diag.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,-1), SECONDARY_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, SECONDARY),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 9),
+        ("RIGHTPADDING", (0,0), (-1,-1), 9),
+    ]))
+    story.append(t_diag)
+
+    story.append(PageBreak())
+
+    # =========================================================================
+    # SLIDE 6: DOWNSTREAM DEPENDENCIES, COSTS & RISKS
+    # =========================================================================
+    story.append(Paragraph("Dependencies, Costs & Availability Risks", h1_style))
+    story.append(Paragraph("Transparent evaluation of critical platform services, unit costs, and failure mitigations.", subtitle_style))
+    story.append(Spacer(1, 4))
+
+    dep_matrix = [
+        [
+            Paragraph("<b>Downstream Service</b>", table_header),
+            Paragraph("<b>Unit Cost Structure</b>", table_header),
+            Paragraph("<b>Availability Risk</b>", table_header),
+            Paragraph("<b>Architectural Mitigation</b>", table_header),
+        ],
+        [
+            Paragraph("<b>Google Gemini API</b><br/>(Gemini 3.1 Flash-Lite)", table_cell),
+            Paragraph("~$0.075 / 1M input tokens.<br/>&lt; Rs. 0.005 per intake query.<br/>Extremely cost-effective.", table_cell),
+            Paragraph("HTTP 429 quota exhaustion, cloud latency spikes, or temporary API downtime.", table_cell),
+            Paragraph("Automated failover to local deterministic regex catalog. Core grocery extraction continues uninterrupted.", table_cell),
+        ],
+        [
+            Paragraph("<b>Web Speech Recognition</b><br/>(Chromium on-device)", table_cell),
+            Paragraph("<b>Free</b><br/>Runs on device hardware via native browser speech engine.", table_cell),
+            Paragraph("Limited support on Safari/iOS browsers; microphone permission denial by user.", table_cell),
+            Paragraph("MediaRecorder fallback records audio and streams Base64 chunks to server; manual text input always available.", table_cell),
+        ],
+        [
+            Paragraph("<b>PostgreSQL 16</b><br/>(Prisma ORM)", table_cell),
+            Paragraph("Free for local Docker / prototype.<br/>~$15–$25/mo for managed cloud DB in production.", table_cell),
+            Paragraph("Cloud connection dropout or database maintenance window.", table_cell),
+            Paragraph("Client-side localStorage caching ensures user can browse inventory and recipes even during DB partitions.", table_cell),
+        ],
+        [
+            Paragraph("<b>WhatsApp Web / wa.me</b><br/>(Kirana Order Restock)", table_cell),
+            Paragraph("<b>Free</b><br/>Client-side deep links (wa.me) require no paid API.", table_cell),
+            Paragraph("Recipient phone number format errors or WhatsApp app not installed.", table_cell),
+            Paragraph("1-click Copy Order Text button and standard SMS fallback ensure order can always be sent.", table_cell),
+        ],
+    ]
+    t_dep_matrix = Table(dep_matrix, colWidths=[105, 105, 137, 140])
+    t_dep_matrix.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,0), PRIMARY_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
+        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
         ("TOPPADDING", (0,0), (-1,-1), 5),
         ("BOTTOMPADDING", (0,0), (-1,-1), 5),
         ("LEFTPADDING", (0,0), (-1,-1), 6),
         ("RIGHTPADDING", (0,0), (-1,-1), 6),
     ]))
-    story.append(t_impact)
-    story.append(Spacer(1, 10))
+    story.append(t_dep_matrix)
+    story.append(Spacer(1, 12))
+
+    story.append(Paragraph("Risk Management Summary", h2_style))
+    story.append(Spacer(1, 2))
+
+    risk_box = [
+        [
+            Paragraph("<b>Key Engineering Principle: Graceful Degradation</b>", bold_label),
+        ],
+        [
+            Paragraph(
+                "BiteKeep is designed with a layered resilience model. If third-party AI APIs become unreachable, the application "
+                "degrades gracefully to built-in deterministic rules rather than crashing. Users can still track perishables, review "
+                "expiring recipes, and send WhatsApp Kirana restocks without cloud dependency.",
+                callout_text
+            )
+        ]
+    ]
+    t_risk = Table(risk_box, colWidths=[487])
+    t_risk.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 9),
+        ("RIGHTPADDING", (0,0), (-1,-1), 9),
+    ]))
+    story.append(t_risk)
+
+    story.append(PageBreak())
+
+    # =========================================================================
+    # SLIDE 7: ROLLOUT & GO-TO-MARKET (GTM) PLAN
+    # =========================================================================
+    story.append(Paragraph("Rollout & Go-To-Market (GTM) Plan", h1_style))
+    story.append(Paragraph("How BiteKeep will find, onboard, and retain its first 10,000 active urban households.", subtitle_style))
+    story.append(Spacer(1, 4))
+
+    gtm_pillars = [
+        [
+            Paragraph("<b>Pillar 1: User Acquisition</b>", bold_label),
+            Paragraph("<b>Pillar 2: Zero-Friction Onboarding</b>", bold_label),
+        ],
+        [
+            Paragraph(
+                "&bull; <b>RWA & Apartment Societies:</b> Partner with Resident Welfare Associations in Bengaluru and Hyderabad via society WhatsApp groups and MyGate noticeboards.<br/>"
+                "&bull; <b>Food Influencer Co-Creation:</b> Partner with micro-creators demonstrating zero-waste cooking using forgotten ingredients.<br/>"
+                "&bull; <b>Kirana Merchant Posters:</b> QR-code flyers at neighbourhood checkout counters: <i>'Check your fridge before you buy'</i>.",
+                body_style
+            ),
+            Paragraph(
+                "&bull; <b>Zero App Store Friction:</b> Operates as a responsive web app (PWA); users test voice entry instantly without an install.<br/>"
+                "&bull; <b>15-Second First Voice Test:</b> Prompts user to speak 3 items they bought today to see immediate extraction & shelf-life calculation.<br/>"
+                "&bull; <b>Pre-Configured Staples:</b> Common Indian pantry items (salt, oil, rice, atta) initialized automatically.",
+                body_style
+            ),
+        ],
+        [
+            Paragraph("<b>Pillar 3: Daily Retention Loops</b>", bold_label),
+            Paragraph("<b>Pillar 4: Organic Referral Engine</b>", bold_label),
+        ],
+        [
+            Paragraph(
+                "&bull; <b>Morning Rescue Alert:</b> Daily notification highlighting items requiring cooking today.<br/>"
+                "&bull; <b>In-Cook Voice Helper:</b> Cooks rely on hands-free advice during meal prep.<br/>"
+                "&bull; <b>Duplicate Prevention Alert:</b> High-value alert during restock stops unnecessary spending, building trust.",
+                body_style
+            ),
+            Paragraph(
+                "&bull; <b>Zero-Waste Streak Cards:</b> Verified WhatsApp share cards celebrating zero-waste milestones (<i>'7 Days Zero Waste Streak on BiteKeep — Saved Rs. 420'</i>).<br/>"
+                "&bull; <b>Kirana Restock Message Tag:</b> Formatted order messages include a subtle referral tag: <i>'— Sent via BiteKeep Smart Kitchen'</i>.",
+                body_style
+            ),
+        ],
+    ]
+    t_gtm = Table(gtm_pillars, colWidths=[238, 239])
+    t_gtm.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
+        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 8),
+        ("RIGHTPADDING", (0,0), (-1,-1), 8),
+    ]))
+    story.append(t_gtm)
+    story.append(Spacer(1, 12))
+
+    story.append(Paragraph("3-Phase Execution Roadmap", h2_style))
+    story.append(Spacer(1, 2))
+
+    phases_data = [
+        [
+            Paragraph("<b>Phase</b>", table_header),
+            Paragraph("<b>Timeline</b>", table_header),
+            Paragraph("<b>Target Milestones</b>", table_header),
+            Paragraph("<b>Key Metric</b>", table_header),
+        ],
+        [
+            Paragraph("<b>Phase 1: Pilot</b>", table_cell),
+            Paragraph("Months 1–2", table_cell),
+            Paragraph("100 households in 5 gated communities in Bengaluru/Hyderabad. Daily voice entry validation.", table_cell),
+            Paragraph("Voice entry frequency per week.", table_cell),
+        ],
+        [
+            Paragraph("<b>Phase 2: Expansion</b>", table_cell),
+            Paragraph("Months 3–5", table_cell),
+            Paragraph("Expand to 2,000 households. Onboard 50 partner Kiranas receiving formatted WhatsApp orders.", table_cell),
+            Paragraph("Weekly active cooks; Kirana duplicate drops.", table_cell),
+        ],
+        [
+            Paragraph("<b>Phase 3: Scale</b>", table_cell),
+            Paragraph("Months 6–9", table_cell),
+            Paragraph("Launch dedicated WhatsApp voice-note bot (users forward audio directly to BiteKeep number).", table_cell),
+            Paragraph("10,000 active urban households.", table_cell),
+        ],
+    ]
+    t_phases = Table(phases_data, colWidths=[95, 75, 227, 90])
+    t_phases.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,0), BG_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
+        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
+        ("VALIGN", (0,0), (-1,-1), "TOP"),
+        ("TOPPADDING", (0,0), (-1,-1), 5),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 5),
+        ("LEFTPADDING", (0,0), (-1,-1), 6),
+        ("RIGHTPADDING", (0,0), (-1,-1), 6),
+    ]))
+    story.append(t_phases)
+
+    story.append(PageBreak())
+
+    # =========================================================================
+    # SLIDE 8: IMPACT & SUBMISSION CHECKLIST
+    # =========================================================================
+    story.append(Paragraph("Impact & Submission Checklist", h1_style))
+    story.append(Paragraph("A verified prototype meeting all Round 2 hackathon requirements.", subtitle_style))
+    story.append(Spacer(1, 4))
+
+    # Screenshots row: Inventory & Rescue Hub
+    if os.path.exists("docs/screenshots/my-kitchen-inventory.jpg") and os.path.exists("docs/screenshots/rescue-hub-radar.jpg"):
+        img_kitchen = Image("docs/screenshots/my-kitchen-inventory.jpg", width=238, height=135)
+        img_rescue = Image("docs/screenshots/rescue-hub-radar.jpg", width=238, height=135)
+        t_shot_summary = Table([
+            [img_kitchen, img_rescue],
+            [
+                Paragraph("<b>My Kitchen Inventory:</b> Search, category filters, and live freshness life gauges.", body_muted),
+                Paragraph("<b>Rescue Hub:</b> Active 3-Day Plan pairing expiring items into scheduled meals.", body_muted),
+            ]
+        ], colWidths=[240, 240])
+        t_shot_summary.setStyle(TableStyle([
+            ("VALIGN", (0,0), (-1,-1), "TOP"),
+            ("LEFTPADDING", (0,0), (-1,-1), 0),
+            ("RIGHTPADDING", (0,0), (-1,-1), 0),
+            ("TOPPADDING", (0,0), (-1,-1), 2),
+            ("BOTTOMPADDING", (0,0), (-1,-1), 4),
+        ]))
+        story.append(t_shot_summary)
+        story.append(Spacer(1, 8))
+
+    eval_table = [
+        [
+            Paragraph("<b>Round 2 Evaluation Requirement</b>", table_header),
+            Paragraph("<b>BiteKeep Implementation Status</b>", table_header),
+            Paragraph("<b>Result</b>", table_header),
+        ],
+        [
+            Paragraph("<b>Real Problem in India</b>", table_cell),
+            Paragraph("Tackles household perishable food spoilage (greens, paneer, milk), friction of manual typing, and duplicate Kirana purchasing.", table_cell),
+            Paragraph("<b>CONFIRMED</b>", table_cell),
+        ],
+        [
+            Paragraph("<b>Everyday Access for All Theme</b>", table_cell),
+            Paragraph("Voice-first natural speech removes typing and literacy barriers across English, Hinglish, and Telugu.", table_cell),
+            Paragraph("<b>CONFIRMED</b>", table_cell),
+        ],
+        [
+            Paragraph("<b>One Core Flow</b>", table_cell),
+            Paragraph("Clearly defined golden path: Spoken grocery input &rarr; Confirmation & expiry tagging &rarr; Expiring meal rescue recommendation.", table_cell),
+            Paragraph("<b>CONFIRMED</b>", table_cell),
+        ],
+        [
+            Paragraph("<b>Addressable Market & GTM Plan</b>", table_cell),
+            Paragraph("Detailed TAM/SAM/SOM for India (~25M target urban homes) + actionable RWA society acquisition and retention loops.", table_cell),
+            Paragraph("<b>CONFIRMED</b>", table_cell),
+        ],
+        [
+            Paragraph("<b>Dependencies & Availability Risks</b>", table_cell),
+            Paragraph("Unit costs (Gemini token pricing) and availability risks evaluated with verified local fallback mitigations.", table_cell),
+            Paragraph("<b>CONFIRMED</b>", table_cell),
+        ],
+        [
+            Paragraph("<b>Public GitHub Repository</b>", table_cell),
+            Paragraph("Public repository at <b>https://github.com/ReZo-s4m/BiteKeep</b>. Operates with zero API keys required for evaluation.", table_cell),
+            Paragraph("<b>CONFIRMED</b>", table_cell),
+        ],
+        [
+            Paragraph("<b>Automated Test Suite</b>", table_cell),
+            Paragraph("21-step end-to-end integration test suite passes 100% (<code>node tests/dist/tests/test-e2e-workflow.js</code>).", table_cell),
+            Paragraph("<b>100% PASS</b>", table_cell),
+        ],
+    ]
+    t_eval = Table(eval_table, colWidths=[125, 272, 90])
+    t_eval.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,0), SECONDARY_LIGHT),
+        ("BOX", (0,0), (-1,-1), 1, BORDER_LIGHT),
+        ("INNERGRID", (0,0), (-1,-1), 0.5, BORDER_LIGHT),
+        ("VALIGN", (0,0), (-1,-1), "MIDDLE"),
+        ("TOPPADDING", (0,0), (-1,-1), 4),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 4),
+        ("LEFTPADDING", (0,0), (-1,-1), 6),
+        ("RIGHTPADDING", (0,0), (-1,-1), 6),
+    ]))
+    story.append(t_eval)
+    story.append(Spacer(1, 8))
 
     closing_box = [
         [
             Paragraph(
-                "<b>BiteKeep Conclusion:</b> We built BiteKeep because the best kitchen app is one you never have to type into. "
-                "By anchoring grocery tracking in natural spoken language, we give everyday Indian households effortless control "
-                "over their food, saving money every month and ensuring every ingredient is enjoyed before it spoils.",
+                "<b>Conclusion:</b> BiteKeep delivers a complete, verified, voice-first solution tailored to Indian kitchens. "
+                "By removing the typing barrier from grocery management and automating meal rescue plans, BiteKeep makes zero-waste living "
+                "accessible, effortless, and financially rewarding for everyday households.",
                 callout_text
             )
         ]
@@ -787,10 +856,10 @@ def build_pitch_deck(filename="BiteKeep_Executive_Pitch_Deck.pdf"):
         ("BACKGROUND", (0,0), (-1,-1), BG_LIGHT),
         ("BOX", (0,0), (-1,-1), 1, PRIMARY),
         ("VALIGN", (0,0), (-1,-1), "TOP"),
-        ("TOPPADDING", (0,0), (-1,-1), 8),
-        ("BOTTOMPADDING", (0,0), (-1,-1), 8),
-        ("LEFTPADDING", (0,0), (-1,-1), 10),
-        ("RIGHTPADDING", (0,0), (-1,-1), 10),
+        ("TOPPADDING", (0,0), (-1,-1), 6),
+        ("BOTTOMPADDING", (0,0), (-1,-1), 6),
+        ("LEFTPADDING", (0,0), (-1,-1), 9),
+        ("RIGHTPADDING", (0,0), (-1,-1), 9),
     ]))
     story.append(t_closing)
 

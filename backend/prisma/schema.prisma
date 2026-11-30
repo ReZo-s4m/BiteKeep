@@ -1,0 +1,68 @@
+// Prisma Schema for BiteKeep (PostgreSQL / Supabase compatible)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model KitchenHousehold {
+  id          String          @id @default(cuid())
+  name        String          @default("Home Kitchen")
+  language    String          @default("English")
+  kiranaPhone String          @default("919876543210")
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  items       InventoryItem[]
+  shopping    ShoppingItem[]
+  rescuePlans RescuePlan[]
+}
+
+model InventoryItem {
+  id                String           @id @default(cuid())
+  householdId       String
+  household         KitchenHousehold @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  name              String
+  quantity          Float
+  unit              String
+  category          String
+  storage           String
+  purchaseDate      String
+  expiryDate        String?
+  isEstimatedExpiry Boolean          @default(true)
+  image             String?
+  isLeftover        Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model ShoppingItem {
+  id              String           @id @default(cuid())
+  householdId     String
+  household       KitchenHousehold @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  name            String
+  quantity        Float
+  unit            String
+  category        String
+  purchased       Boolean          @default(false)
+  addedFromRecipe String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model RescuePlan {
+  id                  String           @id @default(cuid())
+  householdId         String
+  household           KitchenHousehold @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  title               String
+  targetDurationDays  Int              @default(3)
+  status              String           @default("active")
+  progress            Int              @default(0)
+  estimatedSavingsINR Float            @default(0)
+  mealsJson           String           @default("[]")
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+}

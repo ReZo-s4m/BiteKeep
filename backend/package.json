@@ -1,0 +1,16 @@
+{
+  "name": "bitekeep-backend",
+  "version": "1.0.0",
+  "description": "Independent Node.js persistence backend for BiteKeep smart kitchen",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "db:generate": "npx prisma generate",
+    "db:push": "npx prisma db push"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "user": {
+    "id": "user-aarav-demo",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@bitekeep.io",
+    "householdName": "Home Kitchen",
+    "householdSize": 2,
+    "role": "Kitchen Admin",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "createdAt": "2026-11-29T18:20:23.580Z"
+  },
+  "settings": {
+    "userName": "Aarav",
+    "householdName": "Home Kitchen",
+    "householdSize": 2,
+    "dietaryPreference": "Vegetarian",
+    "defaultStorage": "Refrigerator",
+    "expiryReminderDays": 3,
+    "voiceAutoListen": false,
+    "ttsEnabled": true,
+    "preferredUnits": "Metric",
+    "language": "English",
+    "kiranaPhoneNumber": "919876543210",
+    "defaultMessageFormat": "store_english",
+    "notifications": {
+      "expiryReminders": true,
+      "inventoryUpdates": true,
+      "recipeSuggestions": true,
+      "shoppingReminders": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "demo-spinach",
+      "name": "Spinach",
+      "quantity": 1,
+      "unit": "bunch",
+      "category": "Vegetables",
+      "storage": "Refrigerator",
+      "purchaseDate": "2026-11-27",
+      "expiryDate": "2026-12-01",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-bananas",
+      "name": "Bananas",
+      "quantity": 4,
+      "unit": "pcs",
+      "category": "Fruits",
+      "storage": "Pantry",
+      "purchaseDate": "2026-11-27",
+      "expiryDate": "2026-12-01",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-tomatoes",
+      "name": "Tomatoes",
+      "quantity": 5,
+      "unit": "pcs",
+      "category": "Vegetables",
+      "storage": "Refrigerator",
+      "purchaseDate": "2026-11-28",
+      "expiryDate": "2026-12-03",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-paneer",
+      "name": "Paneer",
+      "quantity": 200,
+      "unit": "grams",
+      "category": "Dairy",
+      "storage": "Refrigerator",
+      "purchaseDate": "2026-11-28",
+      "expiryDate": "2026-12-02",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-milk",
+      "name": "Farm Fresh Milk",
+      "quantity": 1,
+      "unit": "litre",
+      "category": "Dairy",
+      "storage": "Refrigerator",
+      "purchaseDate": "2026-11-29",
+      "expiryDate": "2026-12-03",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-eggs",
+      "name": "Brown Eggs",
+      "quantity": 6,
+      "unit": "pcs",
+      "category": "Dairy",
+      "storage": "Refrigerator",
+      "purchaseDate": "2026-11-26",
+      "expiryDate": "2026-12-07",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-onions",
+      "name": "Red Onions",
+      "quantity": 5,
+      "unit": "pcs",
+      "category": "Vegetables",
+      "storage": "Pantry",
+      "purchaseDate": "2026-11-24",
+      "expiryDate": "2026-12-19",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-rice",
+      "name": "Basmati Rice",
+      "quantity": 2,
+      "unit": "kg",
+      "category": "Grains",
+      "storage": "Pantry",
+      "purchaseDate": "2026-11-19",
+      "expiryDate": "2027-02-27",
+      "isEstimatedExpiry": true,
+      "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    },
+    {
+      "id": "demo-leftover-rice",
+      "name": "Cooked Basmati Rice",
+      "quantity": 1,
+      "unit": "bowl",
+      "category": "Cooked Leftovers",
+      "storage": "Refrigerator",
+      "purchaseDate": "2026-11-28",
+      "expiryDate": "2026-11-30",
+      "isEstimatedExpiry": true,
+      "isLeftover": true,
+      "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80",
+      "isSample": false,
+      "updatedAt": "2026-11-29T18:20:23.580Z"
+    }
+  ],
+  "shoppingList": [
+    {
+      "id": "shop-oil",
+      "name": "Cold-Pressed Cooking Oil",
+      "quantity": 1,
+      "unit": "bottle",
+      "category": "Pantry",
+      "purchased": false,
+      "isSample": false
+    },
+    {
+      "id": "shop-atta",
+      "name": "Chakki Fresh Atta",
+      "quantity": 5,
+      "unit": "kg",
+      "category": "Pantry",
+      "purchased": false,
+      "isSample": false
+    },
+    {
+      "id": "shop-tea",
+      "name": "Assam Tea Leaves",
+      "quantity": 250,
+      "unit": "grams",
+      "category": "Pantry",
+      "purchased": false,
+      "isSample": false
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-init-1",
+      "type": "added",
+      "message": "Seeded demo pantry for Aarav Sharma",
+      "timestamp": "2026-11-29T18:20:23.580Z",
+      "isSample": true
+    },
+    {
+      "id": "act-init-2",
+      "type": "cooked",
+      "message": "Cooked Spinach Paneer Curry (saved ₹180)",
+      "timestamp": "2026-11-29T18:20:23.580Z",
+      "isSample": true
+    }
+  ],
+  "stats": {
+    "consumedCount": 15,
+    "wastedCount": 0,
+    "frequentlyUsed": {
+      "Paneer": 5,
+      "Spinach": 4,
+      "Tomatoes": 8,
+      "Milk": 6
+    }
+  },
+  "kitchenMemory": {
+    "totalCookedMealsCount": 15,
+    "monthlyEstimatedSavingsINR": 1450,
+    "frequentlyUsedIngredients": [
+      "Paneer",
+      "Spinach",
+      "Tomatoes",
+      "Milk"
+    ],
+    "averageCookTimeMinutes": 20,
+    "lastCookedDate": "2026-11-29"
+  },
+  "lastSyncedAt": "2026-11-30T09:15:48.291Z",
+  "savedRecipeIds": [
+    "spinach-paneer-curry"
+  ],
+  "rescuePlans": [
+    {
+      "id": "active-rescue-plan-1",
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "title": "3-Day Food-Waste Rescue Plan",
+      "targetDurationDays": 3,
+      "status": "active",
+      "progress": 33,
+      "rescuedItemCount": 4,
+      "estimatedSavingsINR": 320,
+      "meals": [
+        {
+          "id": "meal-today-dinner",
+          "dayIndex": 0,
+          "mealSlot": "Dinner",
+          "recipeId": "caramelized-banana-pancakes",
+          "recipeTitle": "Caramelized Banana Pancakes",
+          "cookingTimeMinutes": 15,
+          "status": "completed",
+          "completedAt": "2026-11-29T09:00:00.000Z",
+          "rescuedIngredients": [
+            {
+              "inventoryItemId": "sample-bananas",
+              "name": "Bananas",
+              "plannedQuantity": 2,
+              "unit": "pcs",
+              "priorityScore": 85,
+              "actualConsumedQuantity": 2,
+              "consumptionStatus": "consumed"
+            }
+          ],
+          "consumptionRecords": [
+            {
+              "inventoryItemId": "sample-bananas",
+              "name": "Bananas",
+              "quantityDeducted": 2,
+              "unit": "pcs",
+              "timestamp": "2026-11-29T09:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "meal-tomorrow-lunch",
+          "dayIndex": 1,
+          "mealSlot": "Lunch",
+          "recipeId": "spinach-paneer-curry",
+          "recipeTitle": "Spinach Paneer Curry",
+          "cookingTimeMinutes": 25,
+          "status": "scheduled",
+          "rescuedIngredients": [
+            {
+              "inventoryItemId": "sample-spinach",
+              "name": "Spinach",
+              "plannedQuantity": 1,
+              "unit": "bunch",
+              "priorityScore": 78,
+              "consumptionStatus": "pending"
+            },
+            {
+              "inventoryItemId": "sample-paneer",
+              "name": "Paneer",
+              "plannedQuantity": 200,
+              "unit": "grams",
+              "priorityScore": 65,
+              "consumptionStatus": "pending"
+            }
+          ],
+          "consumptionRecords": []
+        },
+        {
+          "id": "meal-day3-dinner",
+          "dayIndex": 2,
+          "mealSlot": "Dinner",
+          "recipeId": "tomato-egg-rice",
+          "recipeTitle": "Tomato Egg Rice",
+          "cookingTimeMinutes": 15,
+          "status": "scheduled",
+          "rescuedIngredients": [
+            {
+              "inventoryItemId": "sample-tomatoes",
+              "name": "Tomatoes",
+              "plannedQuantity": 3,
+              "unit": "pcs",
+              "priorityScore": 60,
+              "consumptionStatus": "pending"
+            },
+            {
+              "inventoryItemId": "sample-cooked-rice",
+              "name": "Cooked Basmati Rice",
+              "plannedQuantity": 1,
+              "unit": "bowl",
+              "priorityScore": 90,
+              "consumptionStatus": "pending"
+            }
+          ],
+          "consumptionRecords": []
+        }
+      ]
+    }
+  ],
+  "activeRescuePlanId": "active-rescue-plan-1",
+  "behaviorEvents": [
+    {
+      "id": "beh-1",
+      "timestamp": "2026-11-29T08:00:00.000Z",
+      "type": "cooked",
+      "itemName": "Eggs",
+      "category": "Dairy",
+      "quantity": 2,
+      "unit": "pcs",
+      "recipeId": "quick-omelette",
+      "recipeTitle": "Savory Tomato & Spinach Omelette"
+    },
+    {
+      "id": "beh-2",
+      "timestamp": "2026-11-29T08:00:00.000Z",
+      "type": "consumed",
+      "itemName": "Tomatoes",
+      "category": "Vegetables",
+      "quantity": 1,
+      "unit": "pcs",
+      "recipeId": "quick-omelette",
+      "recipeTitle": "Savory Tomato & Spinach Omelette"
+    },
+    {
+      "id": "beh-3",
+      "timestamp": "2026-11-28T08:00:00.000Z",
+      "type": "cooked",
+      "itemName": "Paneer",
+      "category": "Dairy",
+      "quantity": 200,
+      "unit": "grams",
+      "recipeId": "spinach-paneer-curry",
+      "recipeTitle": "Spinach Paneer Curry"
+    },
+    {
+      "id": "beh-4",
+      "timestamp": "2026-11-26T12:00:00.000Z",
+      "type": "wasted",
+      "itemName": "Coriander",
+      "category": "Vegetables",
+      "quantity": 1,
+      "unit": "bunch",
+      "notes": "Explicitly marked spoiled by user"
+    }
+  ]
+}
